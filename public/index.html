@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jor | Jewellery on rent</title>
+  <meta name="description" content="Browse bridal, festival and occasion jewellery available to rent. Pick a piece and message us to book it.">
+  <meta name="theme-color" content="#F6F1F3">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#catalogue">Skip to the catalogue</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="wordmark" href="/" id="brand">Jor</a>
+      <nav class="top-nav" aria-label="Main">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#how">How renting works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-small btn-primary" id="top-cta" href="#contact" hidden>Message us</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Wear it for the occasion. Return it after.</h1>
+        <p class="hero-sub" id="tagline"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogue">Browse the catalogue</a>
+          <a class="btn btn-ghost" id="hero-cta" href="#contact" hidden>Message on WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-arches" id="hero-arches" aria-hidden="true"></div>
+    </section>
+
+    <section class="catalogue wrap" id="catalogue" aria-labelledby="cat-title">
+      <h2 id="cat-title">The catalogue</h2>
+      <div class="tools">
+        <label class="search">
+          <span class="visually-hidden">Search the catalogue</span>
+          <input type="search" id="search" placeholder="Search by name, material or occasion" autocomplete="off">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="only-available">
+          <span>Show only what is available</span>
+        </label>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden></div>
+    </section>
+
+    <section class="how wrap" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How renting works</h2>
+      <div class="how-grid">
+        <ol class="steps">
+          <li>
+            <h3>Choose your pieces</h3>
+            <p>Browse the catalogue and message us the pieces you like and the dates you need them.</p>
+          </li>
+          <li>
+            <h3>Confirm and collect</h3>
+            <p>We confirm they are free on your dates. You pay the rent and a refundable deposit, then collect from us.</p>
+          </li>
+          <li>
+            <h3>Wear it, then return it</h3>
+            <p>Bring it back on the agreed date in the same condition and your deposit comes back to you.</p>
+          </li>
+        </ol>
+        <div class="terms">
+          <h3>Rental terms</h3>
+          <p id="terms"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-brand" id="foot-brand">Jor</p>
+        <p class="foot-note" id="foot-note"></p>
+      </div>
+      <ul class="contact-list" id="contact-list"></ul>
+    </div>
+  </footer>
+
+  <dialog class="detail" id="detail" aria-label="Piece details"></dialog>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/vendor/supabase.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>
