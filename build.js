@@ -54,8 +54,8 @@ for (const file of fs.readdirSync(path.join(root, "src/pages")).filter((f) => f.
     let main = fill(body);
     let header = fill(partials.header).replace(/data-nav="(\w+)"/g, (m, n) => (n === meta.nav ? m + ' aria-current="page"' : m));
     page = fill(layout)
-      .replace("{{TITLE}}", () => esc(title))
-      .replace("{{DESCRIPTION}}", () => esc(desc))
+      .replace(/\{\{TITLE\}\}/g, () => esc(title))
+      .replace(/\{\{DESCRIPTION\}\}/g, () => esc(desc))
       .replace(/\{\{CANONICAL\}\}/g, canonical)
       .replace(/\{\{SITE\}\}/g, SITE)
       .replace("{{ROBOTS}}", meta.noindex ? "noindex, follow" : "index, follow")
