@@ -1,0 +1,21 @@
+<!--{"page":"gallery","nav":"gallery","path":"/gallery","scripts":["gallery"]}-->
+    <section class="page-hero dark compact">
+      <div class="wrap">
+        <p class="label">Gallery</p>
+        <h1 class="display-m split" data-split data-c="gallery.title">{{gallery.title}}</h1>
+        <p class="lead pl" data-c="gallery.text">{{gallery.text}}</p>
+      </div>
+    </section>
+    <section class="sec ivory gal-sec">
+      <div class="wrap">
+        <div class="masonry" id="masonry"></div>
+        <p class="empty-note" id="gal-empty" hidden></p>
+      </div>
+    </section>
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true" inert>
+      <button class="lb-close" id="lb-close" type="button" aria-label="Close">&times;</button>
+      <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous photo"><i class="arr" aria-hidden="true"></i></button>
+      <figure class="lb-fig"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+      <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next photo"><i class="arr" aria-hidden="true"></i></button>
+      <p class="lb-count" id="lb-count" aria-live="polite"></p>
+    </div>

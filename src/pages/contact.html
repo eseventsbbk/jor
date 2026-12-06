@@ -1,0 +1,37 @@
+<!--{"page":"contact","nav":"contact","path":"/contact","scripts":["forms"]}-->
+    <section class="page-hero dark compact">
+      <div class="wrap">
+        <p class="label">Contact</p>
+        <h1 class="display-m split" data-split data-c="contact.title">{{contact.title}}</h1>
+        <p class="lead pl" data-c="contact.text">{{contact.text}}</p>
+      </div>
+    </section>
+    <section class="sec ivory contact-sec">
+      <div class="wrap contact-grid">
+        <div class="contact-side">
+          <h2 class="h3 rv" data-c="contact.visit_title">{{contact.visit_title}}</h2>
+          <ul class="clist clist-light rv" data-contact-list></ul>
+          <ul class="social rv" data-social></ul>
+          <div class="map rv" id="map" hidden></div>
+          <p class="rv"><a class="link-arrow" id="map-link" href="#" target="_blank" rel="noopener" hidden><span>Open in Google Maps</span><i class="arr" aria-hidden="true"></i></a></p>
+        </div>
+        <div class="contact-form rv">
+          <h2 class="h3" data-c="contact.form_title">{{contact.form_title}}</h2>
+          <p class="pl form-lead" data-c="contact.form_text">{{contact.form_text}}</p>
+          <form class="form" id="inquiry-form" data-kind="contact" novalidate>
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" required></div>
+            <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></div>
+            <div class="field"><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+            <div class="field"><label for="f-message">Your message</label><textarea id="f-message" name="message" rows="5" maxlength="1500" required></textarea></div>
+            <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="btn btn-ink" type="submit"><span>Send message</span><i class="arr" aria-hidden="true"></i></button>
+          </form>
+          <div class="form-done" id="form-done" role="status" hidden>
+            <h3 class="h3" data-c="book.success_title">{{book.success_title}}</h3>
+            <p class="pl" data-c="book.success_text">{{book.success_text}}</p>
+            <a class="btn btn-line-ink" id="done-wa" href="#" target="_blank" rel="noopener" hidden><span>Continue on WhatsApp</span></a>
+          </div>
+        </div>
+      </div>
+    </section>

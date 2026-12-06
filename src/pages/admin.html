@@ -1,0 +1,208 @@
+<!--{"raw":true}-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | JOR</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <section class="login" id="login" hidden>
+    <form class="login-card" id="login-form" autocomplete="on">
+      <p class="wordmark">JOR</p>
+      <h1>Admin log in</h1>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="login-email" name="email" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+      </label>
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+      <button class="btn btn-primary" type="submit">Log in</button>
+      <a class="plain-link" href="/">Back to the website</a>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header class="bar">
+      <div class="wrap bar-row">
+        <p class="wordmark">JOR <span>admin</span></p>
+        <a class="plain-link" href="/" target="_blank" rel="noopener">View website</a>
+        <button class="btn btn-ghost btn-small" type="button" id="logout">Log out</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="tabs" role="tablist" aria-label="Admin sections">
+        <button role="tab" id="tab-btn-enquiries" aria-controls="panel-enquiries" aria-selected="true" type="button">Enquiries <span class="pill" id="new-count" hidden></span></button>
+        <button role="tab" id="tab-btn-products" aria-controls="panel-products" aria-selected="false" type="button">Products</button>
+        <button role="tab" id="tab-btn-categories" aria-controls="panel-categories" aria-selected="false" type="button">Collections</button>
+        <button role="tab" id="tab-btn-gallery" aria-controls="panel-gallery" aria-selected="false" type="button">Gallery</button>
+        <button role="tab" id="tab-btn-quotes" aria-controls="panel-quotes" aria-selected="false" type="button">Client words</button>
+        <button role="tab" id="tab-btn-content" aria-controls="panel-content" aria-selected="false" type="button">Website text and photos</button>
+        <button role="tab" id="tab-btn-account" aria-controls="panel-account" aria-selected="false" type="button">Password</button>
+      </div>
+
+      <!-- Enquiries -->
+      <section id="panel-enquiries" role="tabpanel" aria-labelledby="tab-btn-enquiries">
+        <div class="panel-head"><h2>Enquiries</h2></div>
+        <p class="note">Everything sent from the Book and Contact forms. Call or message the customer, then set the status so you can see what is done.</p>
+        <div class="chips" id="e-filter" role="group" aria-label="Filter enquiries"></div>
+        <ul class="rows enq-list" id="e-list"></ul>
+        <div class="empty" id="e-empty" hidden></div>
+      </section>
+
+      <!-- Products -->
+      <section id="panel-products" role="tabpanel" aria-labelledby="tab-btn-products" hidden>
+        <div class="panel-head">
+          <h2>Products</h2>
+          <button class="btn btn-primary" type="button" id="add-product">Add a product</button>
+        </div>
+        <div class="filters">
+          <label class="field grow"><span class="visually-hidden">Search products</span><input type="search" id="p-search" placeholder="Search products"></label>
+          <label class="field"><span class="visually-hidden">Filter by collection</span><select id="p-category"></select></label>
+        </div>
+        <p class="note" id="p-count" role="status" aria-live="polite"></p>
+        <ul class="rows" id="p-list"></ul>
+        <div class="empty" id="p-empty" hidden></div>
+      </section>
+
+      <!-- Collections -->
+      <section id="panel-categories" role="tabpanel" aria-labelledby="tab-btn-categories" hidden>
+        <div class="panel-head"><h2>Collections</h2></div>
+        <p class="note">Collections group your products and appear on the Collections page. Add a description, a cover photo and what a rental includes to give each one its own page.</p>
+        <form class="inline-form" id="cat-form">
+          <label class="field grow"><span>New collection</span><input type="text" id="cat-name" maxlength="40" placeholder="For example, Bridal sets" required></label>
+          <button class="btn btn-primary" type="submit">Add collection</button>
+        </form>
+        <ul class="rows" id="c-list"></ul>
+      </section>
+
+      <!-- Gallery -->
+      <section id="panel-gallery" role="tabpanel" aria-labelledby="tab-btn-gallery" hidden>
+        <div class="panel-head"><h2>Gallery</h2></div>
+        <p class="note">Photos shown on the Gallery page. Until you add some, the Gallery shows your product photos.</p>
+        <label class="drop" id="g-drop"><input type="file" id="g-input" accept="image/*" multiple><span>Choose photos or drop them here</span></label>
+        <ul class="gal-grid" id="g-list"></ul>
+        <div class="empty" id="g-empty" hidden></div>
+      </section>
+
+      <!-- Client words -->
+      <section id="panel-quotes" role="tabpanel" aria-labelledby="tab-btn-quotes" hidden>
+        <div class="panel-head">
+          <h2>Client words</h2>
+          <button class="btn btn-primary" type="button" id="add-quote">Add a testimonial</button>
+        </div>
+        <p class="note">Add only words your customers really said, with their permission. The section stays hidden on the website until you add one.</p>
+        <ul class="rows" id="q-list"></ul>
+        <div class="empty" id="q-empty" hidden></div>
+      </section>
+
+      <!-- Website text and photos -->
+      <section id="panel-content" role="tabpanel" aria-labelledby="tab-btn-content" hidden>
+        <div class="panel-head"><h2>Website text and photos</h2></div>
+        <p class="note">Choose a page, change any heading, paragraph or photo, then save. A field left empty shows the standard text. Changes appear on the website straight away.</p>
+        <div class="chips" id="s-groups" role="group" aria-label="Choose a part of the website"></div>
+        <form class="card-form" id="settings-form"></form>
+      </section>
+
+      <!-- Password -->
+      <section id="panel-account" role="tabpanel" aria-labelledby="tab-btn-account" hidden>
+        <div class="panel-head"><h2>Change password</h2></div>
+        <form class="card-form" id="password-form">
+          <label class="field"><span>Current password</span><input type="password" name="current" autocomplete="current-password" required></label>
+          <label class="field"><span>New password</span><input type="password" name="new" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></label>
+          <p class="form-error" id="password-error" role="alert" hidden></p>
+          <div class="form-actions"><button class="btn btn-primary" type="submit">Change password</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product form -->
+  <dialog class="sheet" id="product-dialog" aria-labelledby="pd-title">
+    <form id="product-form" novalidate>
+      <div class="sheet-head"><h2 id="pd-title">Add a product</h2><button class="icon-btn" type="button" id="pd-close" aria-label="Close">&times;</button></div>
+      <div class="sheet-body">
+        <fieldset class="photos">
+          <legend>Photos</legend>
+          <p class="note">The first photo is the cover. Add up to 8. Photos are resized for fast loading.</p>
+          <ul class="photo-list" id="photo-list"></ul>
+          <label class="drop" id="drop"><input type="file" id="photo-input" accept="image/*" multiple><span>Choose photos or drop them here</span></label>
+        </fieldset>
+        <label class="field"><span>Name</span><input name="name" maxlength="120" required placeholder="For example, Kundan bridal necklace set"></label>
+        <label class="field"><span>Collection</span><select name="category_id" required></select></label>
+        <div class="two">
+          <label class="field"><span>Rent (&#8377;)</span><input name="rent_price" inputmode="numeric" placeholder="Leave empty to show Ask us"></label>
+          <label class="field"><span>Rent is charged</span><input name="price_note" list="price-notes" maxlength="40" value="per day"><datalist id="price-notes"><option value="per day"><option value="per event"><option value="for 3 days"></datalist></label>
+        </div>
+        <label class="field"><span>Deposit (&#8377;)</span><input name="deposit" inputmode="numeric" placeholder="Leave empty if you do not want to show one"></label>
+        <label class="field"><span>Description</span><textarea name="description" rows="4" maxlength="2000"></textarea></label>
+        <div class="two">
+          <label class="field"><span>Material</span><input name="material" maxlength="120" placeholder="Kundan, gold plated"></label>
+          <label class="field"><span>Good for</span><input name="occasion" maxlength="120" placeholder="Wedding, sangeet"><small>Separate occasions with commas. They become filters in the Lookbook.</small></label>
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="available" checked><span>Available to rent</span></label>
+          <label class="check"><input type="checkbox" name="featured"><span>Show first on the website</span></label>
+        </div>
+        <p class="form-error" id="pd-error" role="alert" hidden></p>
+      </div>
+      <div class="sheet-foot"><button class="btn btn-ghost" type="button" id="pd-cancel">Cancel</button><button class="btn btn-primary" type="submit" id="pd-save">Save product</button></div>
+    </form>
+  </dialog>
+
+  <!-- Collection details -->
+  <dialog class="sheet" id="cat-dialog" aria-labelledby="cd-title">
+    <form id="cat-edit-form" novalidate>
+      <div class="sheet-head"><h2 id="cd-title">Collection details</h2><button class="icon-btn" type="button" id="cd-close" aria-label="Close">&times;</button></div>
+      <div class="sheet-body">
+        <div class="field"><span class="lbl">Cover photo</span><div id="cd-image"></div></div>
+        <label class="field"><span>Name</span><input name="name" maxlength="40" required></label>
+        <label class="field"><span>Description</span><textarea name="description" rows="3" maxlength="600"></textarea></label>
+        <label class="field"><span>What a rental includes</span><textarea name="includes" rows="4" maxlength="600" placeholder="One item per line"></textarea><small>One item per line, for example Necklace, Earrings, Maang tikka.</small></label>
+        <p class="form-error" id="cd-error" role="alert" hidden></p>
+      </div>
+      <div class="sheet-foot"><button class="btn btn-ghost" type="button" id="cd-cancel">Cancel</button><button class="btn btn-primary" type="submit" id="cd-save">Save collection</button></div>
+    </form>
+  </dialog>
+
+  <!-- Testimonial -->
+  <dialog class="sheet" id="quote-dialog" aria-labelledby="qd-title">
+    <form id="quote-form" novalidate>
+      <div class="sheet-head"><h2 id="qd-title">Add a testimonial</h2><button class="icon-btn" type="button" id="qd-close" aria-label="Close">&times;</button></div>
+      <div class="sheet-body">
+        <label class="field"><span>What they said</span><textarea name="quote" rows="4" maxlength="600" required></textarea></label>
+        <label class="field"><span>Their name</span><input name="author" maxlength="80" required></label>
+        <label class="field"><span>Detail <small>(optional)</small></span><input name="detail" maxlength="80" placeholder="For example, Bride, Barabanki"></label>
+        <p class="form-error" id="qd-error" role="alert" hidden></p>
+      </div>
+      <div class="sheet-foot"><button class="btn btn-ghost" type="button" id="qd-cancel">Cancel</button><button class="btn btn-primary" type="submit" id="qd-save">Save</button></div>
+    </form>
+  </dialog>
+
+  <!-- Confirm -->
+  <dialog class="sheet small" id="confirm" aria-labelledby="cf-title">
+    <form method="dialog">
+      <div class="sheet-body"><h2 id="cf-title"></h2><p id="cf-text" class="note"></p></div>
+      <div class="sheet-foot"><button class="btn btn-ghost" value="cancel">Keep it</button><button class="btn btn-danger" value="ok" id="cf-ok"></button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/content-schema.js"></script>
+  <script src="/js/vendor/supabase.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

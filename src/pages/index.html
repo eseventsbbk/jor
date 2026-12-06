@@ -1,0 +1,96 @@
+<!--{"page":"home","nav":"home","path":"/","scripts":["home"]}-->
+    <section class="hero dark" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="label hero-eyebrow" data-c="home.hero_eyebrow">{{home.hero_eyebrow}}</p>
+          <h1 class="display split" id="hero-title" data-split data-c="home.hero_title">{{home.hero_title}}</h1>
+          <p class="lead pl hero-text" data-c="home.hero_text">{{home.hero_text}}</p>
+          <div class="actions hero-actions">
+            <a class="btn btn-gold" href="/collections" data-magnetic><span data-c="home.hero_cta1">{{home.hero_cta1}}</span><i class="arr" aria-hidden="true"></i></a>
+            <a class="btn btn-line" href="/book" data-magnetic><span data-c="home.hero_cta2">{{home.hero_cta2}}</span><i class="arr" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="hero-art" data-scroll data-scroll-speed="0.05">
+          <div class="arch arch-xl" data-img="home.hero_image" data-eager></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#intro" aria-label="Scroll to the introduction"><span></span></a>
+    </section>
+
+    <section class="sec ivory intro" id="intro">
+      <div class="wrap intro-grid">
+        <div class="intro-copy">
+          <h2 class="h2 split rv" data-split data-c="home.intro_title">{{home.intro_title}}</h2>
+          <p class="body-l pl rv" data-c="home.intro_text">{{home.intro_text}}</p>
+          <a class="link-arrow rv" href="/about"><span>Our story</span><i class="arr" aria-hidden="true"></i></a>
+        </div>
+        <div class="intro-art" data-scroll data-scroll-speed="-0.04">
+          <div class="arch rv" data-img="home.intro_image"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec dark cats-sec" id="collections-preview" hidden>
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="h2 split rv" data-split data-c="home.collections_title">{{home.collections_title}}</h2>
+          <p class="body-l pl rv" data-c="home.collections_text">{{home.collections_text}}</p>
+        </header>
+        <div class="cat-rail" id="home-cats"></div>
+        <p class="sec-more rv"><a class="link-arrow" href="/collections"><span>All collections</span><i class="arr" aria-hidden="true"></i></a></p>
+      </div>
+    </section>
+
+    <section class="sec ivory feat-sec" id="featured" hidden>
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="h2 split rv" data-split data-c="home.featured_title">{{home.featured_title}}</h2>
+          <p class="body-l pl rv" data-c="home.featured_text">{{home.featured_text}}</p>
+        </header>
+        <div class="piece-grid" id="home-pieces"></div>
+        <p class="sec-more rv"><a class="link-arrow" href="/lookbook"><span>See the lookbook</span><i class="arr" aria-hidden="true"></i></a></p>
+      </div>
+    </section>
+
+    <section class="sec burgundy why" id="why">
+      <div class="wrap">
+        <h2 class="h2 split rv" data-split data-c="home.why_title">{{home.why_title}}</h2>
+        <div class="why-grid">
+          <article class="why-item rv"><svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 10-8 10L4 12z" fill="none" stroke="currentColor" stroke-width="1"/></svg><h3 data-c="home.why1_title">{{home.why1_title}}</h3><p class="pl" data-c="home.why1_text">{{home.why1_text}}</p></article>
+          <article class="why-item rv"><svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 10-8 10L4 12z" fill="none" stroke="currentColor" stroke-width="1"/></svg><h3 data-c="home.why2_title">{{home.why2_title}}</h3><p class="pl" data-c="home.why2_text">{{home.why2_text}}</p></article>
+          <article class="why-item rv"><svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 10-8 10L4 12z" fill="none" stroke="currentColor" stroke-width="1"/></svg><h3 data-c="home.why3_title">{{home.why3_title}}</h3><p class="pl" data-c="home.why3_text">{{home.why3_text}}</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec ivory how" id="how">
+      <div class="wrap">
+        <h2 class="h2 split rv" data-split data-c="home.how_title">{{home.how_title}}</h2>
+        <ol class="steps">
+          <li class="rv"><span class="step-n" aria-hidden="true">01</span><h3 data-c="home.step1_title">{{home.step1_title}}</h3><p class="pl" data-c="home.step1_text">{{home.step1_text}}</p></li>
+          <li class="rv"><span class="step-n" aria-hidden="true">02</span><h3 data-c="home.step2_title">{{home.step2_title}}</h3><p class="pl" data-c="home.step2_text">{{home.step2_text}}</p></li>
+          <li class="rv"><span class="step-n" aria-hidden="true">03</span><h3 data-c="home.step3_title">{{home.step3_title}}</h3><p class="pl" data-c="home.step3_text">{{home.step3_text}}</p></li>
+        </ol>
+        <div class="terms rv" data-hide-if-empty="rental_terms" hidden>
+          <h3 class="label">Rental terms</h3>
+          <p class="pl" data-c="rental_terms"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec dark quotes" id="testimonials" hidden>
+      <div class="wrap">
+        <h2 class="h2 split rv" data-split data-c="home.testimonials_title">{{home.testimonials_title}}</h2>
+        <div class="quote-list" id="quote-list"></div>
+      </div>
+    </section>
+
+    <section class="cta dark" id="cta">
+      <div class="cta-ring" aria-hidden="true"></div>
+      <div class="wrap cta-in">
+        <h2 class="display-m split rv" data-split data-c="home.cta_title">{{home.cta_title}}</h2>
+        <p class="lead pl rv" data-c="home.cta_text">{{home.cta_text}}</p>
+        <a class="btn btn-gold btn-lg rv" href="/book" data-magnetic><span data-c="home.cta_button">{{home.cta_button}}</span><i class="arr" aria-hidden="true"></i></a>
+      </div>
+    </section>

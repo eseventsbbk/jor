@@ -1,0 +1,51 @@
+<!--{"page":"book","nav":"book","path":"/book","scripts":["forms"]}-->
+    <section class="page-hero dark compact">
+      <div class="wrap">
+        <p class="label">Book</p>
+        <h1 class="display-m split" data-split data-c="book.title">{{book.title}}</h1>
+        <p class="lead pl" data-c="book.text">{{book.text}}</p>
+      </div>
+    </section>
+    <section class="sec ivory book-sec">
+      <div class="wrap book-grid">
+        <div class="book-form rv">
+          <form class="form" id="inquiry-form" data-kind="booking" novalidate>
+            <div class="two">
+              <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" required></div>
+              <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></div>
+            </div>
+            <div class="field"><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+            <div class="two">
+              <div class="field"><label for="f-occasion">Occasion</label>
+                <input id="f-occasion" name="occasion" list="occasions" maxlength="80" placeholder="Wedding, engagement, sangeet">
+                <datalist id="occasions"><option value="Wedding"><option value="Engagement"><option value="Sangeet"><option value="Mehendi"><option value="Reception"><option value="Festival"><option value="Party"><option value="Photoshoot"></datalist>
+              </div>
+              <div class="field"><label for="f-location">Event location</label><input id="f-location" name="location" maxlength="150" autocomplete="off"></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="f-from">Event or rental date</label><input id="f-from" name="event_date" type="date"></div>
+              <div class="field"><label for="f-to">Until <span class="opt">(if more than one day)</span></label><input id="f-to" name="event_end_date" type="date"></div>
+            </div>
+            <div class="field"><label for="f-interest">Jewellery you are interested in</label>
+              <input id="f-interest" name="interest" list="interests" maxlength="200" placeholder="A collection or the name of a piece">
+              <datalist id="interests"></datalist>
+            </div>
+            <div class="field"><label for="f-budget">Estimated budget <span class="opt">(optional)</span></label><input id="f-budget" name="budget" maxlength="60" placeholder="For example, Rs 5,000"></div>
+            <div class="field"><label for="f-message">Anything else we should know</label><textarea id="f-message" name="message" rows="4" maxlength="1500"></textarea></div>
+            <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="btn btn-ink btn-lg" type="submit"><span>Send my enquiry</span><i class="arr" aria-hidden="true"></i></button>
+          </form>
+          <div class="form-done" id="form-done" role="status" hidden>
+            <h2 class="h3" data-c="book.success_title">{{book.success_title}}</h2>
+            <p class="pl" data-c="book.success_text">{{book.success_text}}</p>
+            <a class="btn btn-line-ink" id="done-wa" href="#" target="_blank" rel="noopener" hidden><span>Continue on WhatsApp</span></a>
+          </div>
+        </div>
+        <aside class="book-side">
+          <div class="arch rv" data-img="book.hero_image"></div>
+          <h2 class="h3 rv" data-c="book.side_title">{{book.side_title}}</h2>
+          <ol class="next pl rv" id="next-steps" data-c="book.side_text" data-lines="ol">{{book.side_text}}</ol>
+        </aside>
+      </div>
+    </section>
